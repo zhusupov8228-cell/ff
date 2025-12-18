@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Pacifico&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+            background-color: rgba(0, 0, 0, 0.1); /* Прозрачно для OBS */
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* Контейнер оверлея */
+        .overlay-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            z-index: 10;
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.2));
+        }
+
+        /* Общие стили панелей */
+        .panel {
+            background: rgba(10, 20, 40, 0.9);
+            backdrop-filter: blur(12px);
+            border: 2px solid #fff;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1), inset 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Верхняя панель Kaspi */
+        .top-label {
+            font-family: 'Pacifico', cursive;
+            font-size: 32px;
+            color: #fff;
+            padding: 10px 50px;
+            background: linear-gradient(135deg, #d42c38 0%, #a7222f 100%);
+            border: 3px solid #ffd700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: wave 3s infinite ease-in-out;
+        }
+
+        /* Новогодние огоньки (гирлянда) */
+        .top-label::before {
+            content: '● ● ● ● ●';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            letter-spacing: 5px;
+            animation: lights 1s infinite alternate;
+        }
+
+        /* Номер карты */
+        .card-number {
+            font-size: 28px;
+            font-weight: 900;
+            color: #fff;
+            padding: 12px 35px;
+            border: 2px solid #00d4ff;
+            background: rgba(0, 30, 60, 0.8);
+            letter-spacing: 2px;
+        }
+
+        /* Плашка с ценой */
+        .price-tag {
+            font-size: 18px;
+            background: #ffd700;
+            color: #000;
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-weight: 900;
+            margin-top: -5px;
+            border: 2px solid #fff;
+            box-shadow: 0 0 15px #ffd700;
+            animation: heartBeat 1.5s infinite;
+        }
+
+        /* Анимации */
+        @keyframes lights {
+            from { color: #ff0000; text-shadow: 0 0 5px #ff0000; }
+            to { color: #00ff00; text-shadow: 0 0 10px #00ff00; }
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(-1deg); }
+            50% { transform: rotate(1deg); }
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            10% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+        }
+
+        /* Сильный снег */
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            color: #fff;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            filter: drop-shadow(0 0 5px white);
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay-container">
+        <div class="panel top-label">🎄 Kaspi</div>
+        
+        <div class="panel card-number">
+            4400 4303 3122 2445
+            <div style="font-size: 10px; color: #00d4ff; margin-top: 5px;"></div>
+        </div>
+
+        <div class="price-tag">🎁 Заказ музыки — 100₸</div>
+    </div>
+
+    <script>
+        const symbols = ['❅', '❆', '❄', '•', '*'];
+        
+        function createSnowflake() {
+            const flake = document.createElement('div');
+            flake.className = 'snowflake';
+            
+            // Рандомный символ снежинки
+            flake.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            
+            // Рандомные настройки
+            const size = Math.random() * 20 + 10 + 'px';
+            const left = Math.random() * 100 + 'vw';
+            const duration = Math.random() * 3 + 2 + 's'; // Быстрое падение
+            const opacity = Math.random() * 0.8 + 0.2;
+
+            flake.style.fontSize = size;
+            flake.style.left = left;
+            flake.style.opacity = opacity;
+            flake.style.animation = `fall ${duration} linear forwards`;
+
+            document.body.appendChild(flake);
+
+            // Удаляем после завершения
+            setTimeout(() => {
+                flake.remove();
+            }, parseFloat(duration) * 1000);
+        }
+
+        // Частота появления снежинок (очень часто)
+        setInterval(createSnowflake, 50);
+    </script>
+
+</body>
+</html>
